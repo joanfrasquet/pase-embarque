@@ -4,7 +4,7 @@ Sacas un pase con QR para un barco y en la puerta lo leen con la cámara.
 
 ![Pase para el barco de las 08:30 a Eivissa](capturas/pase.png)
 
-Cada destino tiene un color. En la puerta, la pantalla entera cambia según el resultado, para no tener que pararse a leer:
+Cada destino tiene un color y en el mapa sale la ruta desde Dénia. En la puerta, la pantalla entera cambia según el resultado, para no tener que pararse a leer:
 
 ![Los tres resultados de la puerta: pasa, ya ha entrado y otro barco](capturas/puerta.png)
 
@@ -19,7 +19,7 @@ Hace falta Java 21 o más nuevo.
 - `http://localhost:8080` para sacar un pase.
 - `http://localhost:8080/puerta.html` para controlar la puerta. La clave sale en la consola al arrancar.
 
-Los horarios son inventados y los datos se borran al parar la aplicación.
+Los horarios son inventados, la ruta es orientativa y los datos se borran al parar la aplicación.
 
 ## Cómo funciona
 
@@ -49,6 +49,10 @@ La puerta también funciona con un lector USB, que escribe el código como si fu
 - La base de datos es H2 en memoria. Para usarlo de verdad haría falta PostgreSQL o similar.
 - En la puerta solo se pueden elegir barcos que aún no han salido, así que no contempla retrasos.
 - La cámara solo funciona en `localhost` o con HTTPS. Es una norma de los navegadores.
+
+## De dónde sale el mapa
+
+La costa de `costa.svg` está hecha con los datos de [Natural Earth](https://www.naturalearthdata.com/), que son de dominio público.
 
 ## Pruebas
 

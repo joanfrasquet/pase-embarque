@@ -8,7 +8,7 @@ $('clave').value = sessionStorage.getItem('clave') ?? '';
 
 try {
   for (const s of await api('salidas')) {
-    $('salida').add(new Option(`${verHora(s.sale)} ${s.destino}, ${verDia(s.sale)}`, s.id));
+    $('salida').add(new Option(`${verHora(s.sale)} ${s.destino}, ${verDia(s.sale).split(' de ')[0]}`, s.id));
   }
 } catch (e) {
   $('error').textContent = e.message;

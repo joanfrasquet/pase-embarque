@@ -12,15 +12,14 @@
 </head>
 <body>
   <main class="sacar">
-    <h1>Elige tu barco</h1>
+    <svg class="mapa" id="mapa" aria-hidden="true"></svg>
     <form id="form">
+      <h1>Elige tu barco</h1>
       <fieldset id="salidas"><legend class="oculto">Próximas salidas</legend></fieldset>
-      <div class="datos">
-        <label>Nombre y apellidos <input name="pasajero" required maxlength="60" autocomplete="name"></label>
-        <label>Matrícula, si llevas coche <input name="matricula" maxlength="12" pattern="[A-Za-z0-9 \-]*" autocomplete="off"></label>
-        <button>Sacar el pase</button>
-        <p id="error" role="alert"></p>
-      </div>
+      <label>Nombre y apellidos <input name="pasajero" required maxlength="60" autocomplete="name"></label>
+      <label>Matrícula, si llevas coche <input name="matricula" maxlength="12" pattern="[A-Za-z0-9 \-]*" autocomplete="off"></label>
+      <button>Sacar el pase</button>
+      <p id="error" role="alert"></p>
     </form>
   </main>
   <script type="module" src="sacar.js"></script>

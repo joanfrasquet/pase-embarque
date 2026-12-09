@@ -12,15 +12,17 @@
 </head>
 <body>
   <main class="pase" id="pase" hidden>
-    <p class="hora" id="hora"></p>
-    <h1 id="destino"></h1>
-    <div class="qr"><img id="qr" alt="Código QR del pase"></div>
-    <dl>
-      <div><dt>Pasajero</dt><dd id="pasajero"></dd></div>
-      <div id="coche"><dt>Coche</dt><dd id="matricula"></dd></div>
-      <div><dt>Día</dt><dd id="dia"></dd></div>
-    </dl>
-    <p class="usado" id="usado" hidden>Este pase ya se ha usado.</p>
+    <svg class="mapa" id="mapa" aria-hidden="true"></svg>
+    <div class="billete">
+      <h1><span id="hora"></span> <span id="destino"></span></h1>
+      <img class="qr" id="qr" alt="Código QR del pase">
+      <p class="usado" id="usado" hidden>Este pase ya se ha usado.</p>
+      <dl>
+        <div><dt>Pasajero</dt><dd id="pasajero"></dd></div>
+        <div id="coche"><dt>Coche</dt><dd id="matricula"></dd></div>
+        <div><dt>Día</dt><dd id="dia"></dd></div>
+      </dl>
+    </div>
   </main>
   <p class="aviso" id="error" role="alert"></p>
   <script type="module" src="pase.js"></script>

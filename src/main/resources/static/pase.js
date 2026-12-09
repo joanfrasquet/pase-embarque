@@ -1,4 +1,5 @@
 import { $, api, verDia, verHora } from './comun.js';
+import { pintarMapa } from './mapa.js';
 
 // El código va detrás de # para que no viaje al servidor con la dirección de la página
 const codigo = encodeURIComponent(location.hash.slice(1));
@@ -15,6 +16,7 @@ try {
   $('coche').hidden = !pase.matricula;
   $('usado').hidden = !pase.embarcado;
   $('qr').src = `api/pases/${codigo}/qr.svg`;
+  pintarMapa($('mapa'), pase.salida);
   $('pase').hidden = false;
 } catch (e) {
   $('error').textContent = e.message;

@@ -1,6 +1,12 @@
 import { $, api, verDia, verHora } from './comun.js';
+import { pintarMapa } from './mapa.js';
 
 const form = $('form');
+
+function elegir(salida) {
+  document.body.className = salida.codigo;
+  pintarMapa($('mapa'), salida);
+}
 
 try {
   const salidas = await api('salidas');
@@ -20,9 +26,11 @@ try {
     hora.textContent = verHora(s.sale);
     const destino = document.createElement('strong');
     destino.textContent = s.destino;
+    radio.addEventListener('change', () => elegir(s));
     opcion.append(radio, hora, destino);
     $('salidas').append(opcion);
   }
+  if (salidas.length) elegir(salidas[0]);
 } catch (e) {
   $('error').textContent = e.message;
 }
