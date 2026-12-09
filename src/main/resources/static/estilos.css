@@ -1,0 +1,89 @@
+/* Cada destino tiene su color: desde lejos se ve si alguien va a subir al barco que no es */
+.EIV { --fondo: #ff5c1a; --tinta: #000; }
+.PMI { --fondo: #00553f; --tinta: #fff; }
+.FMT { --fondo: #ffcf00; --tinta: #000; }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--fondo, #fff);
+  color: var(--tinta, #000);
+  font: 400 1.125rem/1.4 "Overpass", "Segoe UI", sans-serif;
+}
+
+h1, h2, p, dl, dd, fieldset { margin: 0; padding: 0; border: 0; }
+h1 { font-weight: 900; line-height: .9; letter-spacing: -.045em; }
+input, select, button { font: inherit; color: inherit; }
+:focus-visible { outline: 4px solid currentColor; outline-offset: 3px; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[role=alert]:empty { display: none; }
+
+/* Sacar el pase */
+.sacar { padding: clamp(1rem, 3vw, 2.5rem); }
+.sacar h1 { font-size: clamp(3rem, 8vw, 7rem); margin-bottom: 2rem; }
+.sacar h2 { margin: 1.5rem 0 .5rem; font-size: 1.125rem; font-weight: 600; }
+.sacar form { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem clamp(1.5rem, 4vw, 4rem); align-items: start; }
+.sacar fieldset { min-width: 0; }
+.sacar h2:first-of-type { margin-top: 0; }
+.salida {
+  display: flex; align-items: baseline; gap: 2ch;
+  padding: .5rem 1rem .25rem;
+  background: var(--fondo); color: var(--tinta);
+  font-size: clamp(1.8rem, 5.4vw, 5.2rem); line-height: 1.1; letter-spacing: -.03em;
+  cursor: pointer;
+  transition: padding .2s;
+}
+.salida input { position: absolute; opacity: 0; }
+.salida strong { font-weight: 900; }
+.salida span { font-variant-numeric: tabular-nums; }
+.salida:has(:checked) { padding-block: 1.6rem 1.35rem; }
+.salida:has(:checked)::after { content: "Este"; margin-left: auto; font-size: 1.125rem; font-weight: 600; letter-spacing: 0; }
+.salida:has(:focus-visible) { outline: 4px solid #000; outline-offset: 3px; z-index: 1; position: relative; }
+.datos { position: sticky; top: 2rem; display: grid; gap: 1.25rem; padding-top: 1.75rem; }
+.datos label, .puerta label { display: grid; gap: .3rem; font-weight: 600; }
+input:not([type=radio]), select { width: 100%; padding: .7rem .75rem .55rem; border: 2px solid currentColor; border-radius: 0; background: #fff; color: #000; }
+button { padding: .95rem 1.25rem .75rem; border: 0; background: #000; color: #fff; font-weight: 600; cursor: pointer; }
+button:hover { background: #333; }
+#error { font-weight: 600; color: #b80000; }
+.aviso { padding: 2rem; font-size: 1.5rem; }
+
+/* El pase */
+.pase { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto; gap: 0 4vw; min-height: 100dvh; padding: clamp(1.25rem, 3.5vw, 3.5rem); }
+.hora { font-size: clamp(6rem, 21vw, 22rem); font-weight: 900; line-height: .78; letter-spacing: -.07em; text-indent: -.04em; font-variant-numeric: tabular-nums; }
+.pase h1 { grid-column: 1 / -1; grid-row: 3; align-self: end; font-size: clamp(4rem, 20vw, 23rem); line-height: .8; padding-top: .1em; text-indent: -.04em; }
+.qr { grid-column: 2; grid-row: 1 / 3; align-self: start; padding: clamp(1rem, 1.8vw, 1.75rem); background: #fff; }
+.qr img { display: block; width: clamp(12rem, 24vw, 26rem); aspect-ratio: 1; }
+.pase dl { display: flex; flex-wrap: wrap; gap: 1rem 3rem; align-self: start; padding-top: 2.5rem; }
+.pase dt { font-size: 1rem; }
+.pase dd { font-size: 1.6rem; font-weight: 600; line-height: 1.15; }
+.usado { position: fixed; inset: auto 0 0; padding: 1rem; background: #000; color: #fff; text-align: center; font-weight: 600; }
+
+/* La puerta: toda la pantalla cambia de color con el resultado */
+.puerta { --fondo: #e9e9e9; --tinta: #000; position: relative; display: grid; grid-template-columns: 1fr 22rem; min-height: 100dvh; background: var(--fondo); color: var(--tinta); }
+.puerta[data-resultado=PASA] { --fondo: #00e05a; }
+.puerta[data-resultado=YA_EMBARCADO], .puerta[data-resultado=NO_VALIDO] { --fondo: #d4001a; --tinta: #fff; }
+.puerta[data-resultado=OTRO_BARCO] { --fondo: #ffcf00; }
+.resultado { align-self: end; padding: clamp(1.25rem, 3.5vw, 3.5rem); font-size: clamp(1.4rem, 2.6vw, 2.6rem); line-height: 1.2; }
+.resultado h1 { margin-bottom: .2em; font-size: clamp(4.5rem, 17vw, 19rem); line-height: .8; }
+.resultado p:first-of-type { font-weight: 600; }
+.puerta form { grid-column: 2; grid-row: 1; display: grid; gap: 1.1rem; align-content: start; padding: 2rem 1.5rem; background: #fff; color: #000; }
+.puerta video { position: absolute; top: clamp(1.25rem, 3.5vw, 3.5rem); left: clamp(1.25rem, 3.5vw, 3.5rem); width: min(34vw, 30rem); }
+
+@media (max-width: 760px) {
+  .sacar form { grid-template-columns: 1fr; }
+  .datos { position: static; padding-top: 0; }
+  .pase { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr auto; gap: 1.5rem; }
+  .hora { font-size: 34vw; }
+  .qr { grid-column: 1; grid-row: 2; justify-self: start; }
+  .qr img { width: min(68vw, 46dvh); }
+  .pase dl { padding: 0; gap: .75rem 2rem; }
+  .pase dd { font-size: 1.25rem; }
+  .pase h1 { grid-row: 4; font-size: 21vw; }
+  .puerta { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+  .puerta form { grid-column: 1; grid-row: 2; }
+  .puerta video { width: calc(100% - 2.5rem); }
+}
+@media (prefers-reduced-motion: reduce) { .salida { transition: none; } }

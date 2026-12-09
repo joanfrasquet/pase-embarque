@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elige tu barco</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <main class="sacar">
+    <h1>Elige tu barco</h1>
+    <form id="form">
+      <fieldset id="salidas"><legend class="oculto">Próximas salidas</legend></fieldset>
+      <div class="datos">
+        <label>Nombre y apellidos <input name="pasajero" required maxlength="60" autocomplete="name"></label>
+        <label>Matrícula, si llevas coche <input name="matricula" maxlength="12" pattern="[A-Za-z0-9 \-]*" autocomplete="off"></label>
+        <button>Sacar el pase</button>
+        <p id="error" role="alert"></p>
+      </div>
+    </form>
+  </main>
+  <script type="module" src="sacar.js"></script>
+</body>
+</html>

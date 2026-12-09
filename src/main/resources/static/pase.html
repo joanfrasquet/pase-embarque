@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tu pase</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <main class="pase" id="pase" hidden>
+    <p class="hora" id="hora"></p>
+    <h1 id="destino"></h1>
+    <div class="qr"><img id="qr" alt="Código QR del pase"></div>
+    <dl>
+      <div><dt>Pasajero</dt><dd id="pasajero"></dd></div>
+      <div id="coche"><dt>Coche</dt><dd id="matricula"></dd></div>
+      <div><dt>Día</dt><dd id="dia"></dd></div>
+    </dl>
+    <p class="usado" id="usado" hidden>Este pase ya se ha usado.</p>
+  </main>
+  <p class="aviso" id="error" role="alert"></p>
+  <script type="module" src="pase.js"></script>
+</body>
+</html>

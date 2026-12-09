@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Puerta de embarque</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <main class="puerta" id="puerta">
+    <video id="video" playsinline muted hidden></video>
+    <section class="resultado" id="resultado" role="status"></section>
+    <form id="form">
+      <label>Barco <select id="salida" required></select></label>
+      <label>Clave de la puerta <input id="clave" type="password" required autocomplete="off"></label>
+      <label>Código del pase <input id="codigo" autocomplete="off" spellcheck="false"></label>
+      <button>Comprobar</button>
+      <button type="button" id="camara">Usar la cámara</button>
+      <p id="error" role="alert"></p>
+    </form>
+  </main>
+  <script src="webjars/jsqr/1.4.0/dist/jsQR.js"></script>
+  <script type="module" src="puerta.js"></script>
+</body>
+</html>
