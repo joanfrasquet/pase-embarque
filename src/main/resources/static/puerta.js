@@ -1,8 +1,9 @@
 import { $, api, verDia, verHora } from './comun.js';
+import { crearLector } from './lector.js';
 
 const TITULOS = { PASA: 'Pasa', YA_EMBARCADO: 'Ya ha entrado', OTRO_BARCO: 'Otro barco', NO_VALIDO: 'No vale' };
 const video = $('video');
-let ultimo = '';
+const lector = crearLector();
 
 $('clave').value = sessionStorage.getItem('clave') ?? '';
 
@@ -14,7 +15,14 @@ try {
   $('error').textContent = e.message;
 }
 
+function borrar() {
+  $('resultado').replaceChildren();
+  delete $('puerta').dataset.resultado;
+}
+
 async function comprobar(codigo) {
+  // Si algo falla, en la pantalla no puede quedarse el «Pasa» de la persona anterior
+  borrar();
   $('error').textContent = '';
   try {
     const r = await api('puerta', { codigo, salidaId: Number($('salida').value) }, { 'X-Clave-Puerta': $('clave').value });
@@ -47,6 +55,13 @@ $('form').addEventListener('submit', (evento) => {
   $('codigo').focus();
 });
 
+for (const id of ['clave', 'salida']) {
+  $(id).addEventListener('change', () => {
+    lector.olvidar();
+    borrar();
+  });
+}
+
 $('camara').addEventListener('click', async () => {
   if (!$('form').reportValidity()) return;
   try {
@@ -70,10 +85,11 @@ async function leer() {
     dibujo.drawImage(video, 0, 0);
     const imagen = dibujo.getImageData(0, 0, lienzo.width, lienzo.height);
     const codigo = jsQR(imagen.data, imagen.width, imagen.height)?.data;
-    // Mientras el mismo QR siga delante de la cámara no se vuelve a comprobar
-    if (codigo && codigo !== ultimo) {
-      ultimo = codigo;
+    const orden = lector.mirar(codigo, Date.now());
+    if (orden === 'borrar') borrar();
+    if (orden === 'comprobar') {
       await comprobar(codigo);
+      lector.respondido(Date.now());
     }
   }
   setTimeout(leer, 150);

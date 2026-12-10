@@ -7,6 +7,7 @@ const RUTAS = {
 
 /** Dibuja la ruta desde Dénia hasta el destino de la salida. */
 export function pintarMapa(svg, { codigo, destino }) {
+  if (!RUTAS[codigo]) return svg.replaceChildren();
   const { caja, linea, fin, letrero } = RUTAS[codigo];
   const u = caja.split(' ')[2] / 430; // para que letras y trazos midan lo mismo en todas las rutas
   svg.setAttribute('viewBox', caja);

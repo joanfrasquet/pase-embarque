@@ -58,4 +58,5 @@ La costa de `costa.svg` está hecha con los datos de [Natural Earth](https://www
 
 ```
 ./mvnw test
+node --test src/test/js/lector.test.mjs
 ```
